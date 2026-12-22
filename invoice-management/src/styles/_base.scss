@@ -1,0 +1,22 @@
+$color-primary: #2563eb;
+$color-primary-dark: #1d4ed8;
+$color-bg: #f4f6fa;
+$color-surface: #ffffff;
+$color-border: #e2e6ee;
+$color-text: #1f2937;
+$color-muted: #6b7280;
+$color-danger: #dc2626;
+$color-success: #16a34a;
+$radius: 8px;
+$shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: $color-bg;
+  color: $color-text;
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
