@@ -10,9 +10,15 @@ import {
   type Invoice,
 } from '../../../types/invoice.types';
 import { calcTotals, formatMoney } from '../../../utils/_project/invoice';
-import './InvoiceList.scss';
+import styles from './InvoiceList.module.scss';
 
 type StatusFilter = Status | 'ALL';
+
+const badgeClass: Record<Status, string> = {
+  [Status.Draft]: styles.badgeDraft,
+  [Status.Approved]: styles.badgeApproved,
+  [Status.Cancelled]: styles.badgeCancelled,
+};
 
 function InvoiceList() {
   const { notify } = useNotification();
@@ -37,11 +43,9 @@ function InvoiceList() {
     load();
   }, []);
 
-  if (loading) return <p className="invoice-list">Loading…</p>;
+  if (loading) return <p className={styles.page}>Loading…</p>;
   if (error) {
-    return (
-      <p className="invoice-list invoice-list__error">Error: {error}</p>
-    );
+    return <p className={`${styles.page} ${styles.error}`}>Error: {error}</p>;
   }
 
   const filtered = invoices.filter(
@@ -63,17 +67,17 @@ function InvoiceList() {
   };
 
   return (
-    <div className="invoice-list">
-      <header className="invoice-list__header">
-        <h1 className="invoice-list__title">Invoices</h1>
-        <Link to="/invoices/new" className="invoice-list__new">
+    <div className={styles.page}>
+      <header className={styles.header}>
+        <h1 className={styles.title}>Invoices</h1>
+        <Link to="/invoices/new" className={styles.newButton}>
           + New Invoice
         </Link>
       </header>
 
-      <div className="invoice-list__toolbar">
+      <div className={styles.toolbar}>
         <select
-          className="invoice-list__select"
+          className={styles.select}
           value={statusFilter}
           onChange={(e) => setStatusFilter(e.target.value as StatusFilter)}
         >
@@ -86,15 +90,15 @@ function InvoiceList() {
         </select>
       </div>
 
-      <div className="invoice-list__table-wrap">
-        <table className="invoice-list__table">
+      <div className={styles.tableWrap}>
+        <table className={styles.table}>
           <thead>
             <tr>
               <th>Invoice No</th>
               <th>Customer</th>
               <th>Date</th>
               <th>Status</th>
-              <th className="invoice-list__cell--right">Grand Total</th>
+              <th className={styles.cellRight}>Grand Total</th>
               <th>Actions</th>
             </tr>
           </thead>
@@ -105,7 +109,7 @@ function InvoiceList() {
                   {invoices.length === 0 ? (
                     <>
                       No invoices yet.{' '}
-                      <Link to="/invoices/new" className="invoice-list__link">
+                      <Link to="/invoices/new" className={styles.link}>
                         Create the first one
                       </Link>
                     </>
@@ -121,26 +125,21 @@ function InvoiceList() {
                 <td>{invoice.customerName}</td>
                 <td>{invoice.date}</td>
                 <td>
-                  <span
-                    className={`invoice-list__badge invoice-list__badge--${invoice.status.toLowerCase()}`}
-                  >
+                  <span className={`${styles.badge} ${badgeClass[invoice.status]}`}>
                     {StatusLabels[invoice.status]}
                   </span>
                 </td>
-                <td className="invoice-list__cell--right">
+                <td className={styles.cellRight}>
                   {formatMoney(calcTotals(invoice.lineItems).grandTotal)}
                 </td>
                 <td>
-                  <div className="invoice-list__actions">
-                    <Link
-                      to={`/invoices/${invoice.id}`}
-                      className="invoice-list__link"
-                    >
+                  <div className={styles.actions}>
+                    <Link to={`/invoices/${invoice.id}`} className={styles.link}>
                       Edit
                     </Link>
                     <button
                       type="button"
-                      className="invoice-list__link invoice-list__link--danger"
+                      className={`${styles.link} ${styles.linkDanger}`}
                       onClick={() => setDeleteTarget(invoice)}
                     >
                       Delete

@@ -1,5 +1,5 @@
 import type { NotifyType } from './NotificationContext';
-import './Notification.scss';
+import styles from './Notification.module.scss';
 
 interface NotificationProps {
   message: string;
@@ -9,12 +9,12 @@ interface NotificationProps {
 
 function Notification({ message, type = 'success', onClose }: NotificationProps) {
   return (
-    <div className={`notification notification--${type}`} role="status">
+    <div className={`${styles.notification} ${styles[type]}`} role="status">
       <span>{message}</span>
       {onClose && (
         <button
           type="button"
-          className="notification__close"
+          className={styles.close}
           onClick={onClose}
           aria-label="Close"
         >

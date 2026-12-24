@@ -7,6 +7,7 @@ import {
 } from 'react';
 import Notification from './Notification';
 import { NotificationContext, type NotifyType } from './NotificationContext';
+import styles from './NotificationProvider.module.scss';
 
 interface NotificationState {
   message: string;
@@ -43,7 +44,7 @@ function NotificationProvider({ children }: NotificationProviderProps) {
     <NotificationContext.Provider value={value}>
       {children}
       {notification && (
-        <div className="notification-toast">
+        <div className={styles.toast}>
           <Notification
             message={notification.message}
             type={notification.type}

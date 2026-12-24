@@ -1,0 +1,50 @@
+@use '../styles/base' as *;
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.4);
+}
+
+.modal {
+  width: min(400px, 90vw);
+  padding: 24px;
+  background: $color-surface;
+  border-radius: $radius;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+.title {
+  margin: 0 0 8px;
+  font-size: 18px;
+}
+
+.message {
+  margin: 0 0 20px;
+  color: $color-muted;
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+}
+
+.button {
+  padding: 8px 16px;
+  background: $color-surface;
+  border: 1px solid $color-border;
+  border-radius: $radius;
+  font: inherit;
+  cursor: pointer;
+}
+
+.buttonDanger {
+  background: $color-danger;
+  border-color: $color-danger;
+  color: #fff;
+}

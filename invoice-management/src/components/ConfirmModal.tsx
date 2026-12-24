@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import './ConfirmModal.scss';
+import styles from './ConfirmModal.module.scss';
 
 interface ConfirmModalProps {
   title: string;
@@ -27,29 +27,25 @@ function ConfirmModal({
   }, [onCancel]);
 
   return (
-    <div className="confirm-modal__overlay" onClick={onCancel}>
+    <div className={styles.overlay} onClick={onCancel}>
       <div
-        className="confirm-modal"
+        className={styles.modal}
         role="dialog"
         aria-modal="true"
         aria-labelledby="confirm-modal-title"
         onClick={(e) => e.stopPropagation()}
       >
-        <h2 id="confirm-modal-title" className="confirm-modal__title">
+        <h2 id="confirm-modal-title" className={styles.title}>
           {title}
         </h2>
-        <p className="confirm-modal__message">{message}</p>
-        <div className="confirm-modal__actions">
-          <button
-            type="button"
-            className="confirm-modal__button"
-            onClick={onCancel}
-          >
+        <p className={styles.message}>{message}</p>
+        <div className={styles.actions}>
+          <button type="button" className={styles.button} onClick={onCancel}>
             {cancelText}
           </button>
           <button
             type="button"
-            className="confirm-modal__button confirm-modal__button--danger"
+            className={`${styles.button} ${styles.buttonDanger}`}
             onClick={onConfirm}
           >
             {confirmText}
