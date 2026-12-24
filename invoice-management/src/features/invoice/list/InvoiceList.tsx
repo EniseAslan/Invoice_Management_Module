@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { deleteInvoice, getInvoices } from '../../../api/invoice.api';
+import ConfirmModal from '../../../components/ConfirmModal';
 import { useNotification } from '../../../components/useNotification';
 import {
   STATUS_OPTIONS,
@@ -20,6 +21,7 @@ function InvoiceList() {
   const [loading, setLoading] = useState<boolean>(true);
   const [error, setError] = useState<string | null>(null);
   const [statusFilter, setStatusFilter] = useState<StatusFilter>('ALL');
+  const [deleteTarget, setDeleteTarget] = useState<Invoice | null>(null);
 
   useEffect(() => {
     const load = async () => {
@@ -46,9 +48,10 @@ function InvoiceList() {
     (i) => statusFilter === 'ALL' || i.status === statusFilter,
   );
 
-  const handleDelete = async (id: number) => {
-    const ok = window.confirm('Are you sure you want to delete this record?');
-    if (!ok) return;
+  const handleConfirmDelete = async () => {
+    if (!deleteTarget) return;
+    const { id } = deleteTarget;
+    setDeleteTarget(null);
 
     try {
       await deleteInvoice(id);
@@ -138,7 +141,7 @@ function InvoiceList() {
                     <button
                       type="button"
                       className="invoice-list__link invoice-list__link--danger"
-                      onClick={() => handleDelete(invoice.id)}
+                      onClick={() => setDeleteTarget(invoice)}
                     >
                       Delete
                     </button>
@@ -149,6 +152,15 @@ function InvoiceList() {
           </tbody>
         </table>
       </div>
+
+      {deleteTarget && (
+        <ConfirmModal
+          title="Delete invoice"
+          message={`Are you sure you want to delete invoice ${deleteTarget.invoiceNo}? This cannot be undone.`}
+          onConfirm={handleConfirmDelete}
+          onCancel={() => setDeleteTarget(null)}
+        />
+      )}
     </div>
   );
 }
