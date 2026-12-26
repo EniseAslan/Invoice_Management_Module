@@ -1,0 +1,35 @@
+@use '../../../styles/base' as *;
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.item {
+  width: 100%;
+  padding: 10px 14px;
+  background: $color-surface;
+  border: 1px solid $color-border;
+  border-radius: $radius;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+
+  &:hover {
+    border-color: $color-primary;
+    background: $color-bg;
+  }
+}
+
+.message {
+  margin: 0;
+  color: $color-muted;
+}
+
+.error {
+  color: $color-danger;
+}

@@ -1,0 +1,63 @@
+@use '../../../styles/base' as *;
+
+.grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.field {
+  display: flex;
+  flex: 1 1 240px;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.label {
+  color: $color-muted;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.input {
+  width: 100%;
+  padding: 8px 12px;
+  background: $color-surface;
+  border: 1px solid $color-border;
+  border-radius: $radius;
+  font: inherit;
+
+  &:focus {
+    outline: none;
+    border-color: $color-primary;
+  }
+}
+
+.inputError {
+  border-color: $color-danger;
+}
+
+.fieldError {
+  color: $color-danger;
+  font-size: 12px;
+}
+
+.customerRow {
+  display: flex;
+  gap: 8px;
+}
+
+.selectButton {
+  padding: 8px 16px;
+  background: $color-primary;
+  border: none;
+  border-radius: $radius;
+  color: #fff;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+
+  &:hover {
+    background: $color-primary-dark;
+  }
+}
