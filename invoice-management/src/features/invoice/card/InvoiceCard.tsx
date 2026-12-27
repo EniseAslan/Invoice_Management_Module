@@ -10,11 +10,26 @@ import {
 import { useNotification } from '../../../components/useNotification';
 import {
   Status,
+  VAT_RATES,
   type Invoice,
   type InvoiceForm,
 } from '../../../types/invoice.types';
 import Header from './Header';
 import styles from './InvoiceCard.module.scss';
+import LineItems from './LineItems';
+
+const lineSchema = Yup.object({
+  productName: Yup.string().trim().required('Product is required'),
+  quantity: Yup.number()
+    .typeError('Enter a number')
+    .moreThan(0, 'Must be greater than 0')
+    .required('Required'),
+  unitPrice: Yup.number()
+    .typeError('Enter a number')
+    .min(0, 'Cannot be negative')
+    .required('Required'),
+  vatRate: Yup.number().oneOf(VAT_RATES, 'Invalid VAT rate').required(),
+});
 
 const validationSchema = Yup.object({
   invoiceNo: Yup.string().trim().required('Invoice no is required').max(30),
@@ -29,6 +44,7 @@ const validationSchema = Yup.object({
       'Due date cannot be before the invoice date',
       (value, ctx) => !value || !ctx.parent.date || value >= ctx.parent.date,
     ),
+  lineItems: Yup.array().of(lineSchema),
 });
 
 const emptyInvoice: InvoiceForm = {
@@ -119,6 +135,7 @@ function InvoiceCard() {
       <FormikProvider value={formik}>
         <form className={styles.card} onSubmit={formik.handleSubmit} noValidate>
           <Header />
+          <LineItems />
 
           <div className={styles.actions}>
             <Link to="/invoices" className={styles.secondary}>

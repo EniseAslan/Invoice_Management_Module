@@ -1,0 +1,173 @@
+@use '../../../styles/base' as *;
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.title {
+  margin: 0;
+  font-size: 18px;
+}
+
+.head,
+.row {
+  display: flex;
+  gap: 12px;
+}
+
+.head {
+  padding: 0 13px;
+  color: $color-muted;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.row {
+  align-items: flex-start;
+  padding: 12px;
+  border: 1px solid $color-border;
+  border-radius: $radius;
+}
+
+.cell {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.product {
+  flex: 3 1 0;
+}
+
+.quantity {
+  flex: 1 1 0;
+}
+
+.price {
+  flex: 1.5 1 0;
+}
+
+.vat {
+  flex: 1 1 0;
+}
+
+.total {
+  flex: 1.5 1 0;
+}
+
+.right {
+  text-align: right;
+}
+
+.action {
+  flex: 0 0 36px;
+}
+
+.cellLabel {
+  display: none;
+  color: $color-muted;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.input {
+  width: 100%;
+  padding: 8px 12px;
+  background: $color-surface;
+  border: 1px solid $color-border;
+  border-radius: $radius;
+  font: inherit;
+
+  &:focus {
+    outline: none;
+    border-color: $color-primary;
+  }
+}
+
+.inputError {
+  border-color: $color-danger;
+}
+
+.fieldError {
+  color: $color-danger;
+  font-size: 12px;
+}
+
+.totalValue {
+  padding: 8px 0;
+  font-weight: 600;
+  text-align: right;
+}
+
+.removeButton {
+  width: 36px;
+  height: 36px;
+  background: none;
+  border: 1px solid $color-border;
+  border-radius: $radius;
+  color: $color-danger;
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+
+  &:hover {
+    background: #fee2e2;
+  }
+}
+
+.addButton {
+  align-self: flex-start;
+  padding: 8px 16px;
+  background: $color-surface;
+  border: 1px dashed $color-primary;
+  border-radius: $radius;
+  color: $color-primary;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+
+  &:hover {
+    background: $color-bg;
+  }
+}
+
+.empty {
+  margin: 0;
+  color: $color-muted;
+}
+
+@media (max-width: 700px) {
+  .head {
+    display: none;
+  }
+
+  .row {
+    flex-wrap: wrap;
+  }
+
+  .cellLabel {
+    display: block;
+  }
+
+  .product {
+    flex: 1 1 100%;
+  }
+
+  .quantity,
+  .price,
+  .vat,
+  .total {
+    flex: 1 1 140px;
+  }
+
+  .action {
+    flex: 0 0 100%;
+  }
+
+  .removeButton {
+    width: 100%;
+  }
+}
