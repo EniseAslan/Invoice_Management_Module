@@ -17,9 +17,12 @@ import {
 import Header from './Header';
 import styles from './InvoiceCard.module.scss';
 import LineItems from './LineItems';
+import Totals from './Totals';
 
 const lineSchema = Yup.object({
-  productName: Yup.string().trim().required('Product is required'),
+  productId: Yup.number()
+    .min(1, 'Select a product')
+    .required('Select a product'),
   quantity: Yup.number()
     .typeError('Enter a number')
     .moreThan(0, 'Must be greater than 0')
@@ -136,6 +139,7 @@ function InvoiceCard() {
         <form className={styles.card} onSubmit={formik.handleSubmit} noValidate>
           <Header />
           <LineItems />
+          <Totals />
 
           <div className={styles.actions}>
             <Link to="/invoices" className={styles.secondary}>

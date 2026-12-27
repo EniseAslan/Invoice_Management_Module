@@ -139,6 +139,31 @@
   color: $color-muted;
 }
 
+.productRow {
+  display: flex;
+  gap: 8px;
+}
+
+.selectButton {
+  padding: 8px 12px;
+  background: $color-primary;
+  border: none;
+  border-radius: $radius;
+  color: #fff;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+
+  &:hover {
+    background: $color-primary-dark;
+  }
+}
+
+.input:read-only {
+  background: $color-bg;
+  cursor: default;
+}
+
 @media (max-width: 700px) {
   .head {
     display: none;

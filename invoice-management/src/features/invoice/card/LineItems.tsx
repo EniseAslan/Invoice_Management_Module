@@ -1,15 +1,18 @@
-import { FieldArray, getIn, useFormikContext } from "formik";
+import { FieldArray, getIn, useFormikContext } from 'formik';
+import { useState } from 'react';
 import {
   VAT_RATES,
   type InvoiceForm,
   type InvoiceLine,
-} from "../../../types/invoice.types";
-import { formatMoney, lineTotal } from "../../../utils/_project/invoice";
-import styles from "./LineItems.module.scss";
+  type Product,
+} from '../../../types/invoice.types';
+import { formatMoney, lineTotal } from '../../../utils/_project/invoice';
+import ProductModal from '../modal/ProductModal';
+import styles from './LineItems.module.scss';
 
 const emptyLine: InvoiceLine = {
   productId: 0,
-  productName: "",
+  productName: '',
   quantity: 1,
   unitPrice: 0,
   vatRate: 20,
@@ -22,36 +25,59 @@ interface LineItemRowProps {
 }
 
 function LineItemRow({ index, line, onRemove }: LineItemRowProps) {
-  const { errors, touched, handleChange, handleBlur, setFieldValue } =
+  const { values, errors, touched, handleChange, handleBlur, setFieldValue } =
     useFormikContext<InvoiceForm>();
+
+  const [productModalOpen, setProductModalOpen] = useState<boolean>(false);
 
   const path = `lineItems.${index}`;
 
   const fieldError = (field: keyof InvoiceLine): string | undefined => {
     const error: unknown = getIn(errors, `${path}.${field}`);
     const isTouched: unknown = getIn(touched, `${path}.${field}`);
-    return isTouched && typeof error === "string" ? error : undefined;
+    return isTouched && typeof error === 'string' ? error : undefined;
   };
 
-  const productError = fieldError("productName");
-  const quantityError = fieldError("quantity");
-  const priceError = fieldError("unitPrice");
+  const productError = fieldError('productId');
+  const quantityError = fieldError('quantity');
+  const priceError = fieldError('unitPrice');
+
+  const selectProduct = (product: Product) => {
+    const next = values.lineItems.map((l, idx) =>
+      idx === index
+        ? {
+            ...l,
+            productId: product.id,
+            productName: product.name,
+            unitPrice: product.price,
+          }
+        : l,
+    );
+    setFieldValue('lineItems', next);
+    setProductModalOpen(false);
+  };
 
   return (
     <div className={styles.row}>
       <div className={`${styles.cell} ${styles.product}`}>
         <span className={styles.cellLabel}>Product</span>
-        <input
-          name={`${path}.productName`}
-          type="text"
-          className={`${styles.input} ${productError ? styles.inputError : ""}`}
-          value={line.productName}
-          onChange={handleChange}
-          onBlur={handleBlur}
-        />
-        {productError && (
-          <span className={styles.fieldError}>{productError}</span>
-        )}
+        <div className={styles.productRow}>
+          <input
+            type="text"
+            readOnly
+            placeholder="Select a product"
+            className={`${styles.input} ${productError ? styles.inputError : ''}`}
+            value={line.productName}
+          />
+          <button
+            type="button"
+            className={styles.selectButton}
+            onClick={() => setProductModalOpen(true)}
+          >
+            Select
+          </button>
+        </div>
+        {productError && <span className={styles.fieldError}>{productError}</span>}
       </div>
 
       <div className={`${styles.cell} ${styles.quantity}`}>
@@ -61,15 +87,13 @@ function LineItemRow({ index, line, onRemove }: LineItemRowProps) {
           type="number"
           min="1"
           step="1"
-          className={`${styles.input} ${quantityError ? styles.inputError : ""}`}
+          className={`${styles.input} ${quantityError ? styles.inputError : ''}`}
           value={line.quantity}
           onChange={handleChange}
           onBlur={handleBlur}
           onFocus={(e) => e.target.select()}
         />
-        {quantityError && (
-          <span className={styles.fieldError}>{quantityError}</span>
-        )}
+        {quantityError && <span className={styles.fieldError}>{quantityError}</span>}
       </div>
 
       <div className={`${styles.cell} ${styles.price}`}>
@@ -79,7 +103,7 @@ function LineItemRow({ index, line, onRemove }: LineItemRowProps) {
           type="number"
           min="0"
           step="0.01"
-          className={`${styles.input} ${priceError ? styles.inputError : ""}`}
+          className={`${styles.input} ${priceError ? styles.inputError : ''}`}
           value={line.unitPrice}
           onChange={handleChange}
           onBlur={handleBlur}
@@ -94,9 +118,7 @@ function LineItemRow({ index, line, onRemove }: LineItemRowProps) {
           name={`${path}.vatRate`}
           className={styles.input}
           value={line.vatRate}
-          onChange={(e) =>
-            setFieldValue(`${path}.vatRate`, Number(e.target.value))
-          }
+          onChange={(e) => setFieldValue(`${path}.vatRate`, Number(e.target.value))}
         >
           {VAT_RATES.map((rate) => (
             <option key={rate} value={rate}>
@@ -108,9 +130,7 @@ function LineItemRow({ index, line, onRemove }: LineItemRowProps) {
 
       <div className={`${styles.cell} ${styles.total}`}>
         <span className={styles.cellLabel}>Line Total</span>
-        <span className={styles.totalValue}>
-          {formatMoney(lineTotal(line))}
-        </span>
+        <span className={styles.totalValue}>{formatMoney(lineTotal(line))}</span>
       </div>
 
       <div className={`${styles.cell} ${styles.action}`}>
@@ -123,6 +143,13 @@ function LineItemRow({ index, line, onRemove }: LineItemRowProps) {
           ×
         </button>
       </div>
+
+      {productModalOpen && (
+        <ProductModal
+          onSelect={selectProduct}
+          onClose={() => setProductModalOpen(false)}
+        />
+      )}
     </div>
   );
 }
@@ -142,9 +169,7 @@ function LineItems() {
               <span className={styles.quantity}>Quantity</span>
               <span className={styles.price}>Unit Price</span>
               <span className={styles.vat}>VAT %</span>
-              <span className={`${styles.total} ${styles.right}`}>
-                Line Total
-              </span>
+              <span className={`${styles.total} ${styles.right}`}>Line Total</span>
               <span className={styles.action} />
             </div>
 

@@ -103,6 +103,24 @@
           "vatRate": 10
         }
       ]
+    },
+    {
+      "invoiceNo": "1253",
+      "customerId": 1,
+      "customerName": "Acme Trading Ltd.",
+      "date": "2026-12-27",
+      "dueDate": "2026-12-27",
+      "status": "CANCELLED",
+      "lineItems": [
+        {
+          "productId": 0,
+          "productName": "deneme1",
+          "quantity": 3,
+          "unitPrice": 456,
+          "vatRate": 20
+        }
+      ],
+      "id": 4
     }
   ]
 }
