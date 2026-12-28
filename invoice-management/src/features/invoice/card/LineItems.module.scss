@@ -164,6 +164,12 @@
   cursor: default;
 }
 
+.listError {
+  margin: 0;
+  color: $color-danger;
+  font-size: 13px;
+}
+
 @media (max-width: 700px) {
   .head {
     display: none;

@@ -155,7 +155,12 @@ function LineItemRow({ index, line, onRemove }: LineItemRowProps) {
 }
 
 function LineItems() {
-  const { values } = useFormikContext<InvoiceForm>();
+    const { values, errors, submitCount } = useFormikContext<InvoiceForm>();
+
+  const listError =
+    submitCount > 0 && typeof errors.lineItems === 'string'
+      ? errors.lineItems
+      : undefined;
 
   return (
     <section className={styles.section}>
@@ -175,7 +180,9 @@ function LineItems() {
 
             {values.lineItems.length === 0 && (
               <p className={styles.empty}>No lines yet. Add a row.</p>
+              
             )}
+            {listError && <p className={styles.listError}>{listError}</p>}
 
             {values.lineItems.map((line, i) => (
               <LineItemRow

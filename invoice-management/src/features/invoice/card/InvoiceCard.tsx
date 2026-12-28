@@ -47,7 +47,9 @@ const validationSchema = Yup.object({
       'Due date cannot be before the invoice date',
       (value, ctx) => !value || !ctx.parent.date || value >= ctx.parent.date,
     ),
-  lineItems: Yup.array().of(lineSchema),
+    lineItems: Yup.array()
+    .of(lineSchema)
+    .min(1, 'At least one line is required'),
 });
 
 const emptyInvoice: InvoiceForm = {
