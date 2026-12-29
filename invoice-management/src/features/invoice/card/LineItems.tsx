@@ -15,6 +15,7 @@ const emptyLine: InvoiceLine = {
   productName: '',
   quantity: 1,
   unitPrice: 0,
+  discountRate: 0,
   vatRate: 20,
 };
 
@@ -41,6 +42,7 @@ function LineItemRow({ index, line, onRemove }: LineItemRowProps) {
   const productError = fieldError('productId');
   const quantityError = fieldError('quantity');
   const priceError = fieldError('unitPrice');
+  const discountError = fieldError('discountRate');
 
   const selectProduct = (product: Product) => {
     const next = values.lineItems.map((l, idx) =>
@@ -112,6 +114,23 @@ function LineItemRow({ index, line, onRemove }: LineItemRowProps) {
         {priceError && <span className={styles.fieldError}>{priceError}</span>}
       </div>
 
+      <div className={`${styles.cell} ${styles.discount}`}>
+        <span className={styles.cellLabel}>Discount %</span>
+        <input
+          name={`${path}.discountRate`}
+          type="number"
+          min="0"
+          max="100"
+          step="1"
+          className={`${styles.input} ${discountError ? styles.inputError : ''}`}
+          value={line.discountRate}
+          onChange={handleChange}
+          onBlur={handleBlur}
+          onFocus={(e) => e.target.select()}
+        />
+        {discountError && <span className={styles.fieldError}>{discountError}</span>}
+      </div>
+
       <div className={`${styles.cell} ${styles.vat}`}>
         <span className={styles.cellLabel}>VAT %</span>
         <select
@@ -155,7 +174,7 @@ function LineItemRow({ index, line, onRemove }: LineItemRowProps) {
 }
 
 function LineItems() {
-    const { values, errors, submitCount } = useFormikContext<InvoiceForm>();
+  const { values, errors, submitCount } = useFormikContext<InvoiceForm>();
 
   const listError =
     submitCount > 0 && typeof errors.lineItems === 'string'
@@ -173,6 +192,7 @@ function LineItems() {
               <span className={styles.product}>Product</span>
               <span className={styles.quantity}>Quantity</span>
               <span className={styles.price}>Unit Price</span>
+              <span className={styles.discount}>Discount %</span>
               <span className={styles.vat}>VAT %</span>
               <span className={`${styles.total} ${styles.right}`}>Line Total</span>
               <span className={styles.action} />
@@ -180,8 +200,8 @@ function LineItems() {
 
             {values.lineItems.length === 0 && (
               <p className={styles.empty}>No lines yet. Add a row.</p>
-              
             )}
+
             {listError && <p className={styles.listError}>{listError}</p>}
 
             {values.lineItems.map((line, i) => (

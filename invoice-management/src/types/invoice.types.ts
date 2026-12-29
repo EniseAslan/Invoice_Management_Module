@@ -22,6 +22,7 @@ export interface InvoiceLine {
   productName: string;
   quantity: number;
   unitPrice: number;
+  discountRate: number;
   vatRate: number;
 }
 

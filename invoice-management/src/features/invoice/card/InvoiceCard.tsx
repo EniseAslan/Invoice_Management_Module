@@ -1,63 +1,66 @@
-import { FormikProvider, useFormik } from 'formik';
-import { useEffect, useState } from 'react';
-import { Link, useNavigate, useParams } from 'react-router-dom';
-import * as Yup from 'yup';
+import { FormikProvider, useFormik } from "formik";
+import { useEffect, useState } from "react";
+import { Link, useNavigate, useParams } from "react-router-dom";
+import * as Yup from "yup";
 import {
   createInvoice,
   getInvoice,
   updateInvoice,
-} from '../../../api/invoice.api';
-import { useNotification } from '../../../components/useNotification';
+} from "../../../api/invoice.api";
+import { useNotification } from "../../../components/useNotification";
 import {
   Status,
   VAT_RATES,
   type Invoice,
   type InvoiceForm,
-} from '../../../types/invoice.types';
-import Header from './Header';
-import styles from './InvoiceCard.module.scss';
-import LineItems from './LineItems';
-import Totals from './Totals';
+} from "../../../types/invoice.types";
+import Header from "./Header";
+import styles from "./InvoiceCard.module.scss";
+import LineItems from "./LineItems";
+import Totals from "./Totals";
 
 const lineSchema = Yup.object({
   productId: Yup.number()
-    .min(1, 'Select a product')
-    .required('Select a product'),
+    .min(1, "Select a product")
+    .required("Select a product"),
   quantity: Yup.number()
-    .typeError('Enter a number')
-    .moreThan(0, 'Must be greater than 0')
-    .required('Required'),
+    .typeError("Enter a number")
+    .moreThan(0, "Must be greater than 0")
+    .required("Required"),
   unitPrice: Yup.number()
-    .typeError('Enter a number')
-    .min(0, 'Cannot be negative')
-    .required('Required'),
-  vatRate: Yup.number().oneOf(VAT_RATES, 'Invalid VAT rate').required(),
+    .typeError("Enter a number")
+    .min(0, "Cannot be negative")
+    .required("Required"),
+  discountRate: Yup.number()
+    .typeError("Enter a number")
+    .min(0, "Cannot be negative")
+    .max(100, "Cannot exceed 100")
+    .required("Required"),
+  vatRate: Yup.number().oneOf(VAT_RATES, "Invalid VAT rate").required(),
 });
 
 const validationSchema = Yup.object({
-  invoiceNo: Yup.string().trim().required('Invoice no is required').max(30),
+  invoiceNo: Yup.string().trim().required("Invoice no is required").max(30),
   customerId: Yup.number()
-    .min(1, 'Customer is required')
-    .required('Customer is required'),
-  date: Yup.string().required('Date is required'),
+    .min(1, "Customer is required")
+    .required("Customer is required"),
+  date: Yup.string().required("Date is required"),
   dueDate: Yup.string()
-    .required('Due date is required')
+    .required("Due date is required")
     .test(
-      'due-after-date',
-      'Due date cannot be before the invoice date',
+      "due-after-date",
+      "Due date cannot be before the invoice date",
       (value, ctx) => !value || !ctx.parent.date || value >= ctx.parent.date,
     ),
-    lineItems: Yup.array()
-    .of(lineSchema)
-    .min(1, 'At least one line is required'),
+  lineItems: Yup.array().of(lineSchema).min(1, "At least one line is required"),
 });
 
 const emptyInvoice: InvoiceForm = {
-  invoiceNo: '',
+  invoiceNo: "",
   customerId: 0,
-  customerName: '',
+  customerName: "",
   date: new Date().toISOString().slice(0, 10),
-  dueDate: '',
+  dueDate: "",
   status: Status.Draft,
   lineItems: [],
 };
@@ -69,7 +72,10 @@ const toForm = (invoice: Invoice): InvoiceForm => ({
   date: invoice.date,
   dueDate: invoice.dueDate,
   status: invoice.status,
-  lineItems: invoice.lineItems,
+  lineItems: invoice.lineItems.map((l) => ({
+    ...l,
+    discountRate: l.discountRate ?? 0,
+  })),
 });
 
 function InvoiceCard() {
@@ -92,10 +98,10 @@ function InvoiceCard() {
         } else {
           await updateInvoice(invoiceId, values);
         }
-        notify('Record saved');
-        navigate('/invoices');
+        notify("Record saved");
+        navigate("/invoices");
       } catch {
-        notify('Save failed. Please try again.', 'error');
+        notify("Save failed. Please try again.", "error");
       }
     },
   });
@@ -110,7 +116,7 @@ function InvoiceCard() {
         const invoice = await getInvoice(invoiceId);
         await setValues(toForm(invoice));
       } catch {
-        setLoadError('Invoice not found.');
+        setLoadError("Invoice not found.");
       } finally {
         setLoading(false);
       }
@@ -134,7 +140,7 @@ function InvoiceCard() {
   return (
     <div className={styles.page}>
       <h1 className={styles.title}>
-        {invoiceId === null ? 'New Invoice' : 'Edit Invoice'}
+        {invoiceId === null ? "New Invoice" : "Edit Invoice"}
       </h1>
 
       <FormikProvider value={formik}>

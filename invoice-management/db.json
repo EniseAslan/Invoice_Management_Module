@@ -37,7 +37,6 @@
   ],
   "invoices": [
     {
-      "id": 1,
       "invoiceNo": "INV-2026-001",
       "customerId": 1,
       "customerName": "Acme Trading Ltd.",
@@ -50,6 +49,7 @@
           "productName": "Keyboard",
           "quantity": 2,
           "unitPrice": 150,
+          "discountRate": 5,
           "vatRate": 20
         },
         {
@@ -57,9 +57,11 @@
           "productName": "Mouse",
           "quantity": 1,
           "unitPrice": 80,
+          "discountRate": 0,
           "vatRate": 20
         }
-      ]
+      ],
+      "id": 1
     },
     {
       "id": 2,
@@ -75,6 +77,7 @@
           "productName": "Monitor",
           "quantity": 3,
           "unitPrice": 1200,
+          "discountRate": 0,
           "vatRate": 20
         },
         {
@@ -82,6 +85,7 @@
           "productName": "Headset",
           "quantity": 1,
           "unitPrice": 450,
+          "discountRate": 0,
           "vatRate": 10
         }
       ]
@@ -100,27 +104,10 @@
           "productName": "Mouse",
           "quantity": 5,
           "unitPrice": 80,
+          "discountRate": 0,
           "vatRate": 10
         }
       ]
-    },
-    {
-      "invoiceNo": "1253",
-      "customerId": 1,
-      "customerName": "Acme Trading Ltd.",
-      "date": "2026-12-27",
-      "dueDate": "2026-12-27",
-      "status": "CANCELLED",
-      "lineItems": [
-        {
-          "productId": 0,
-          "productName": "deneme1",
-          "quantity": 3,
-          "unitPrice": 456,
-          "vatRate": 20
-        }
-      ],
-      "id": 4
     }
   ]
 }

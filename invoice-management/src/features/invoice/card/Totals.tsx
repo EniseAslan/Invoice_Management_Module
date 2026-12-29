@@ -7,7 +7,7 @@ import styles from './Totals.module.scss';
 function Totals() {
   const { values } = useFormikContext<InvoiceForm>();
 
-  const { subtotal, vatTotal, grandTotal } = useMemo(
+  const { subtotal, discountTotal, vatTotal, grandTotal } = useMemo(
     () => calcTotals(values.lineItems),
     [values.lineItems],
   );
@@ -18,6 +18,10 @@ function Totals() {
         <div className={styles.row}>
           <dt>Subtotal</dt>
           <dd>{formatMoney(subtotal)}</dd>
+        </div>
+        <div className={styles.row}>
+          <dt>Discount</dt>
+          <dd>-{formatMoney(discountTotal)}</dd>
         </div>
         <div className={styles.row}>
           <dt>VAT</dt>
