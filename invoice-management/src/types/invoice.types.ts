@@ -35,6 +35,7 @@ export interface Invoice {
   dueDate: string;
   status: Status;
   lineItems: InvoiceLine[];
+  vatIncluded: boolean;
 }
 
 export type InvoiceForm = Omit<Invoice, 'id'>;

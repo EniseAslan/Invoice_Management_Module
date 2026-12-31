@@ -1,18 +1,18 @@
-import { FieldArray, getIn, useFormikContext } from 'formik';
-import { useState } from 'react';
+import { FieldArray, getIn, useFormikContext } from "formik";
+import { useState } from "react";
 import {
   VAT_RATES,
   type InvoiceForm,
   type InvoiceLine,
   type Product,
-} from '../../../types/invoice.types';
-import { formatMoney, lineTotal } from '../../../utils/_project/invoice';
-import ProductModal from '../modal/ProductModal';
-import styles from './LineItems.module.scss';
+} from "../../../types/invoice.types";
+import { formatMoney, lineTotal } from "../../../utils/_project/invoice";
+import ProductModal from "../modal/ProductModal";
+import styles from "./LineItems.module.scss";
 
 const emptyLine: InvoiceLine = {
   productId: 0,
-  productName: '',
+  productName: "",
   quantity: 1,
   unitPrice: 0,
   discountRate: 0,
@@ -36,13 +36,13 @@ function LineItemRow({ index, line, onRemove }: LineItemRowProps) {
   const fieldError = (field: keyof InvoiceLine): string | undefined => {
     const error: unknown = getIn(errors, `${path}.${field}`);
     const isTouched: unknown = getIn(touched, `${path}.${field}`);
-    return isTouched && typeof error === 'string' ? error : undefined;
+    return isTouched && typeof error === "string" ? error : undefined;
   };
 
-  const productError = fieldError('productId');
-  const quantityError = fieldError('quantity');
-  const priceError = fieldError('unitPrice');
-  const discountError = fieldError('discountRate');
+  const productError = fieldError("productId");
+  const quantityError = fieldError("quantity");
+  const priceError = fieldError("unitPrice");
+  const discountError = fieldError("discountRate");
 
   const selectProduct = (product: Product) => {
     const next = values.lineItems.map((l, idx) =>
@@ -55,7 +55,7 @@ function LineItemRow({ index, line, onRemove }: LineItemRowProps) {
           }
         : l,
     );
-    setFieldValue('lineItems', next);
+    setFieldValue("lineItems", next);
     setProductModalOpen(false);
   };
 
@@ -68,7 +68,7 @@ function LineItemRow({ index, line, onRemove }: LineItemRowProps) {
             type="text"
             readOnly
             placeholder="Select a product"
-            className={`${styles.input} ${productError ? styles.inputError : ''}`}
+            className={`${styles.input} ${productError ? styles.inputError : ""}`}
             value={line.productName}
           />
           <button
@@ -79,7 +79,9 @@ function LineItemRow({ index, line, onRemove }: LineItemRowProps) {
             Select
           </button>
         </div>
-        {productError && <span className={styles.fieldError}>{productError}</span>}
+        {productError && (
+          <span className={styles.fieldError}>{productError}</span>
+        )}
       </div>
 
       <div className={`${styles.cell} ${styles.quantity}`}>
@@ -89,13 +91,15 @@ function LineItemRow({ index, line, onRemove }: LineItemRowProps) {
           type="number"
           min="1"
           step="1"
-          className={`${styles.input} ${quantityError ? styles.inputError : ''}`}
+          className={`${styles.input} ${quantityError ? styles.inputError : ""}`}
           value={line.quantity}
           onChange={handleChange}
           onBlur={handleBlur}
           onFocus={(e) => e.target.select()}
         />
-        {quantityError && <span className={styles.fieldError}>{quantityError}</span>}
+        {quantityError && (
+          <span className={styles.fieldError}>{quantityError}</span>
+        )}
       </div>
 
       <div className={`${styles.cell} ${styles.price}`}>
@@ -105,7 +109,7 @@ function LineItemRow({ index, line, onRemove }: LineItemRowProps) {
           type="number"
           min="0"
           step="0.01"
-          className={`${styles.input} ${priceError ? styles.inputError : ''}`}
+          className={`${styles.input} ${priceError ? styles.inputError : ""}`}
           value={line.unitPrice}
           onChange={handleChange}
           onBlur={handleBlur}
@@ -122,13 +126,15 @@ function LineItemRow({ index, line, onRemove }: LineItemRowProps) {
           min="0"
           max="100"
           step="1"
-          className={`${styles.input} ${discountError ? styles.inputError : ''}`}
+          className={`${styles.input} ${discountError ? styles.inputError : ""}`}
           value={line.discountRate}
           onChange={handleChange}
           onBlur={handleBlur}
           onFocus={(e) => e.target.select()}
         />
-        {discountError && <span className={styles.fieldError}>{discountError}</span>}
+        {discountError && (
+          <span className={styles.fieldError}>{discountError}</span>
+        )}
       </div>
 
       <div className={`${styles.cell} ${styles.vat}`}>
@@ -137,7 +143,9 @@ function LineItemRow({ index, line, onRemove }: LineItemRowProps) {
           name={`${path}.vatRate`}
           className={styles.input}
           value={line.vatRate}
-          onChange={(e) => setFieldValue(`${path}.vatRate`, Number(e.target.value))}
+          onChange={(e) =>
+            setFieldValue(`${path}.vatRate`, Number(e.target.value))
+          }
         >
           {VAT_RATES.map((rate) => (
             <option key={rate} value={rate}>
@@ -149,7 +157,9 @@ function LineItemRow({ index, line, onRemove }: LineItemRowProps) {
 
       <div className={`${styles.cell} ${styles.total}`}>
         <span className={styles.cellLabel}>Line Total</span>
-        <span className={styles.totalValue}>{formatMoney(lineTotal(line))}</span>
+        <span className={styles.totalValue}>
+          {formatMoney(lineTotal(line))}
+        </span>
       </div>
 
       <div className={`${styles.cell} ${styles.action}`}>
@@ -174,16 +184,28 @@ function LineItemRow({ index, line, onRemove }: LineItemRowProps) {
 }
 
 function LineItems() {
-  const { values, errors, submitCount } = useFormikContext<InvoiceForm>();
+  const { values, errors, submitCount, handleChange } =
+    useFormikContext<InvoiceForm>();
 
   const listError =
-    submitCount > 0 && typeof errors.lineItems === 'string'
+    submitCount > 0 && typeof errors.lineItems === "string"
       ? errors.lineItems
       : undefined;
 
   return (
     <section className={styles.section}>
-      <h2 className={styles.title}>Line items</h2>
+      <div className={styles.sectionHeader}>
+        <h2 className={styles.title}>Line items</h2>
+        <label className={styles.toggle}>
+          <input
+            type="checkbox"
+            name="vatIncluded"
+            checked={values.vatIncluded}
+            onChange={handleChange}
+          />
+          Unit prices include VAT
+        </label>
+      </div>
 
       <FieldArray name="lineItems">
         {({ push, remove }) => (
@@ -194,7 +216,9 @@ function LineItems() {
               <span className={styles.price}>Unit Price</span>
               <span className={styles.discount}>Discount %</span>
               <span className={styles.vat}>VAT %</span>
-              <span className={`${styles.total} ${styles.right}`}>Line Total</span>
+              <span className={`${styles.total} ${styles.right}`}>
+                Line Total
+              </span>
               <span className={styles.action} />
             </div>
 

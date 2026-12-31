@@ -63,6 +63,7 @@ const emptyInvoice: InvoiceForm = {
   dueDate: "",
   status: Status.Draft,
   lineItems: [],
+  vatIncluded: false,
 };
 
 const toForm = (invoice: Invoice): InvoiceForm => ({
@@ -72,6 +73,7 @@ const toForm = (invoice: Invoice): InvoiceForm => ({
   date: invoice.date,
   dueDate: invoice.dueDate,
   status: invoice.status,
+  vatIncluded: invoice.vatIncluded ?? false,
   lineItems: invoice.lineItems.map((l) => ({
     ...l,
     discountRate: l.discountRate ?? 0,

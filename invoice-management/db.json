@@ -43,6 +43,7 @@
       "date": "2026-12-01",
       "dueDate": "2026-12-31",
       "status": "DRAFT",
+      "vatIncluded": true,
       "lineItems": [
         {
           "productId": 1,

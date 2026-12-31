@@ -8,8 +8,8 @@ function Totals() {
   const { values } = useFormikContext<InvoiceForm>();
 
   const { subtotal, discountTotal, vatTotal, grandTotal } = useMemo(
-    () => calcTotals(values.lineItems),
-    [values.lineItems],
+    () => calcTotals(values.lineItems, values.vatIncluded),
+    [values.lineItems, values.vatIncluded],
   );
 
   return (

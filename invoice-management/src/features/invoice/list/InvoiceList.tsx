@@ -130,7 +130,7 @@ function InvoiceList() {
                   </span>
                 </td>
                 <td className={styles.cellRight}>
-                  {formatMoney(calcTotals(invoice.lineItems).grandTotal)}
+                  {formatMoney(calcTotals(invoice.lineItems , invoice.vatIncluded).grandTotal)}
                 </td>
                 <td>
                   <div className={styles.actions}>

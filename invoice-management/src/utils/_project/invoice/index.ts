@@ -15,13 +15,26 @@ export const lineDiscount = (line: InvoiceLine): number =>
 export const lineTotal = (line: InvoiceLine): number =>
   rawTotal(line) - lineDiscount(line);
 
-export const lineVat = (line: InvoiceLine): number =>
-  (lineTotal(line) * line.vatRate) / 100;
+// KDV dahilse tutarı KDV'siz (net) hâle çeviren çarpan
+const netFactor = (line: InvoiceLine, vatIncluded: boolean): number =>
+  vatIncluded ? 1 / (1 + line.vatRate / 100) : 1;
 
-export function calcTotals(lines: InvoiceLine[]): InvoiceTotals {
-  const subtotal = lines.reduce((sum, l) => sum + rawTotal(l), 0);
-  const discountTotal = lines.reduce((sum, l) => sum + lineDiscount(l), 0);
-  const vatTotal = lines.reduce((sum, l) => sum + lineVat(l), 0);
+export const lineVat = (line: InvoiceLine, vatIncluded = false): number =>
+  (lineTotal(line) * netFactor(line, vatIncluded) * line.vatRate) / 100;
+
+export function calcTotals(
+  lines: InvoiceLine[],
+  vatIncluded = false,
+): InvoiceTotals {
+  const subtotal = lines.reduce(
+    (sum, l) => sum + rawTotal(l) * netFactor(l, vatIncluded),
+    0,
+  );
+  const discountTotal = lines.reduce(
+    (sum, l) => sum + lineDiscount(l) * netFactor(l, vatIncluded),
+    0,
+  );
+  const vatTotal = lines.reduce((sum, l) => sum + lineVat(l, vatIncluded), 0);
   return {
     subtotal,
     discountTotal,
