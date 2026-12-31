@@ -109,6 +109,34 @@
           "vatRate": 10
         }
       ]
+    },
+    {
+      "invoiceNo": "INV-deneme",
+      "customerId": 1,
+      "customerName": "Acme Trading Ltd.",
+      "date": "2026-12-31",
+      "dueDate": "2027-01-01",
+      "status": "DRAFT",
+      "vatIncluded": true,
+      "lineItems": [
+        {
+          "productId": 1,
+          "productName": "Keyboard",
+          "quantity": 2,
+          "unitPrice": 150,
+          "discountRate": 5,
+          "vatRate": 20
+        },
+        {
+          "productId": 2,
+          "productName": "Mouse",
+          "quantity": 1,
+          "unitPrice": 80,
+          "discountRate": 0,
+          "vatRate": 20
+        }
+      ],
+      "id": 4
     }
   ]
 }

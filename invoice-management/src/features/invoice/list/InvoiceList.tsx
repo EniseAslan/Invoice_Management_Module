@@ -134,9 +134,20 @@ function InvoiceList() {
                 </td>
                 <td>
                   <div className={styles.actions}>
-                    <Link to={`/invoices/${invoice.id}`} className={styles.link}>
+                                        <Link
+                      to={`/invoices/${invoice.id}`}
+                      className={styles.link}
+                    >
                       Edit
                     </Link>
+                    {invoice.status === Status.Draft && (
+                      <Link
+                        to={`/invoices/new?copyFrom=${invoice.id}`}
+                        className={styles.link}
+                      >
+                        Copy
+                      </Link>
+                    )}
                     <button
                       type="button"
                       className={`${styles.link} ${styles.linkDanger}`}
